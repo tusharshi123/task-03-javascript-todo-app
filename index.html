@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow – Smart To-Do List</title>
+    <meta
+      name="description"
+      content="A modern, accessible, state-driven client-side To-Do List web application built with HTML5, CSS3, Vanilla JavaScript, and browser LocalStorage."
+    />
+    <meta property="og:title" content="TaskFlow – Smart To-Do List" />
+    <meta
+      property="og:description"
+      content="A modern, accessible, state-driven client-side To-Do List web application built with HTML5, CSS3, Vanilla JavaScript, and browser LocalStorage."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <script src="./assets/js/theme.js" defer></script>
+    <script src="./assets/js/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to task workspace</a>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand-lockup">
+          <svg
+            class="brand-icon"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="8" fill="currentColor" />
+            <path
+              d="M9.5 16.5L13.75 20.75L22.5 11.75"
+              stroke="#FFFFFF"
+              stroke-width="2.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <h1 class="brand-title">TaskFlow</h1>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <svg
+            class="theme-icon theme-icon-sun"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg
+            class="theme-icon theme-icon-moon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="theme-toggle-label" class="theme-toggle-label">Dark mode</span>
+        </button>
+      </header>
+
+      <main id="main-content" class="workspace">
+        <div
+          id="storage-notice"
+          class="storage-notice"
+          role="alert"
+          hidden
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+            <path d="M12 9v4" />
+            <path d="M12 17h.01" />
+          </svg>
+          <span id="storage-notice-text">
+            Browser storage is unavailable. Your tasks will remain active during this session but cannot be permanently saved.
+          </span>
+        </div>
+
+        <section class="workspace-card" aria-labelledby="workspace-heading">
+          <div class="workspace-intro">
+            <h2 id="workspace-heading" class="workspace-heading">Task Overview</h2>
+            <p class="workspace-subtitle">
+              Organize daily priorities with instant browser-local persistence.
+            </p>
+          </div>
+
+          <section class="overview-section" aria-label="Task statistics">
+            <div class="metrics-grid">
+              <div class="metric-cell">
+                <span class="metric-label">Total Tasks</span>
+                <strong id="total-count" class="metric-value">0</strong>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">Active</span>
+                <strong id="active-count" class="metric-value">0</strong>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">Completed</span>
+                <strong id="completed-count" class="metric-value">0</strong>
+              </div>
+            </div>
+
+            <div class="progress-wrapper">
+              <div class="progress-header">
+                <span class="progress-label">Completion progress</span>
+                <span id="progress-percentage" class="progress-percentage">0%</span>
+              </div>
+              <div
+                id="progress-bar"
+                class="progress-track"
+                role="progressbar"
+                aria-label="Task completion progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="progress-fill" class="progress-fill"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="creation-section" aria-label="Create a task">
+            <form id="task-form" class="task-form" novalidate>
+              <div class="label-row">
+                <label for="task-input" class="task-label">Add a new task</label>
+                <span id="char-counter" class="char-counter" aria-live="off">0 / 160</span>
+              </div>
+              <div class="input-row">
+                <input
+                  type="text"
+                  id="task-input"
+                  name="taskTitle"
+                  class="task-input"
+                  placeholder="e.g., Review JavaScript event delegation notes"
+                  maxlength="160"
+                  autocomplete="off"
+                  aria-describedby="task-error"
+                  aria-invalid="false"
+                />
+                <button type="submit" id="add-task-btn" class="btn btn-primary">
+                  Add Task
+                </button>
+              </div>
+              <p id="task-error" class="form-error" role="alert" hidden></p>
+            </form>
+          </section>
+
+          <section class="controls-section" aria-label="Filter tasks">
+            <div class="filter-bar">
+              <span class="filter-heading" id="filter-group-label">Show tasks</span>
+              <div class="filter-group" role="group" aria-labelledby="filter-group-label">
+                <button
+                  type="button"
+                  id="filter-all"
+                  class="filter-btn is-active"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  All
+                </button>
+                <button
+                  type="button"
+                  id="filter-active"
+                  class="filter-btn"
+                  data-filter="active"
+                  aria-pressed="false"
+                >
+                  Active
+                </button>
+                <button
+                  type="button"
+                  id="filter-completed"
+                  class="filter-btn"
+                  data-filter="completed"
+                  aria-pressed="false"
+                >
+                  Completed
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="task-list-section" aria-label="Tasks">
+            <ul id="task-list" class="task-list"></ul>
+
+            <div id="empty-state" class="empty-state" hidden>
+              <svg
+                class="empty-icon"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="4" y="4" width="16" height="16" rx="3" />
+                <path d="M9 12h6" />
+                <path d="M9 8h6" />
+                <path d="M9 16h3" />
+              </svg>
+              <h3 id="empty-state-title" class="empty-title">No tasks yet</h3>
+              <p id="empty-state-description" class="empty-description">
+                Enter a task above and press Enter or click Add Task to get started.
+              </p>
+              <button
+                type="button"
+                id="empty-reset-filter-btn"
+                class="btn btn-secondary"
+                hidden
+              >
+                Show All Tasks
+              </button>
+            </div>
+          </section>
+
+          <footer class="workspace-footer">
+            <p id="remaining-count" class="remaining-count">0 tasks remaining</p>
+
+            <div class="clear-controls">
+              <button
+                type="button"
+                id="clear-completed-btn"
+                class="btn btn-ghost-danger"
+                disabled
+              >
+                Clear Completed Tasks
+              </button>
+
+              <div
+                id="clear-confirm-box"
+                class="clear-confirm-box"
+                role="group"
+                aria-label="Confirm clearing completed tasks"
+                hidden
+              >
+                <span id="clear-confirm-text" class="clear-confirm-text">
+                  Remove completed tasks?
+                </span>
+                <div class="clear-confirm-actions">
+                  <button
+                    type="button"
+                    id="confirm-clear-btn"
+                    class="btn btn-danger btn-sm"
+                  >
+                    Confirm Clear
+                  </button>
+                  <button
+                    type="button"
+                    id="cancel-clear-btn"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </section>
+
+        <div
+          id="status-region"
+          class="status-region"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+      </main>
+    </div>
+  </body>
+</html>

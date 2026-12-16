@@ -1,0 +1,6 @@
+{
+  "name": "TaskFlow – Smart To-Do List",
+  "description": "A modern, accessible, state-driven client-side To-Do List web application built with HTML5, CSS3, Vanilla JavaScript, and browser LocalStorage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
